@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achados de Ofertas</title>
+
+<style>
+:root {
+  --bg: #f2f4f8;
+  --text: #222;
+  --card: #ffffff;
+  --primary: #ff6a00;
+  --secondary: #0d6efd;
+}
+
+body.dark {
+  --bg: #121212;
+  --text: #eaeaea;
+  --card: #1e1e1e;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: linear-gradient(135deg, #ff6a00, #ff9900);
+  color: white;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 20px;
+  margin: 0;
+}
+
+header button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: white;
+  cursor: pointer;
+}
+
+nav {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  justify-content: center;
+}
+
+nav button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: var(--card);
+  cursor: pointer;
+  font-weight: bold;
+}
+
+section {
+  display: none;
+  padding: 15px;
+}
+
+section.active {
+  display: block;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.tag {
+  display: inline-block;
+  background: var(--secondary);
+  color: white;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 5px;
+  margin-bottom: 8px;
+}
+
+.card a {
+  display: block;
+  margin-top: 10px;
+  text-align: center;
+  background: var(--primary);
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.search-box input,
+.search-box select,
+.search-box button {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.search-box button {
+  background: var(--secondary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  background: #25d366;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 50px;
+  font-weight: bold;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🔥 Achados de Ofertas</h1>
+  <button onclick="toggleDark()">🌙</button>
+</header>
+
+<nav>
+  <button onclick="showTab('ofertas')">Ofertas</button>
+  <button onclick="showTab('buscar')">Buscar</button>
+</nav>
+
+<section id="ofertas" class="active">
+
+  <div class="card">
+    <span class="tag">🔥 Mais Vendido</span>
+    <h3>Fone Bluetooth – 45% OFF</h3>
+    <p>Som potente, bateria longa e desconto por tempo limitado.</p>
+    <a onclick="countClick()" href="SEU_LINK_AFILIADO_AMAZON" target="_blank">Comprar na Amazon</a>
+  </div>
+
+  <div class="card">
+    <span class="tag">⏰ Oferta Relâmpago</span>
+    <h3>Tênis Esportivo</h3>
+    <p>Conforto e estilo com cupom exclusivo.</p>
+    <a onclick="countClick()" href="SEU_LINK_AFILIADO_NETSHOES" target="_blank">Comprar na Netshoes</a>
+  </div>
+
+</section>
+
+<section id="buscar">
+
+  <div class="card search-box">
+    <input type="text" id="query" placeholder="Digite o produto que você procura...">
+
+    <select id="market">
+      <option value="amazon">Amazon</option>
+      <option value="shopee">Shopee</option>
+      <option value="mercadolivre">Mercado Livre</option>
+      <option value="netshoes">Netshoes</option>
+    </select>
+
+    <button onclick="buscarProduto()">Buscar com Desconto</button>
+  </div>
+
+</section>
+
+<footer>
+  Cliques em ofertas: <span id="clicks">0</span>
+</footer>
+
+<a class="whatsapp" href="#" onclick="shareWhats()">WhatsApp</a>
+
+<script>
+function showTab(tab) {
+  document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+  document.getElementById(tab).classList.add("active");
+}
+
+function toggleDark() {
+  document.body.classList.toggle("dark");
+  localStorage.setItem("dark", document.body.classList.contains("dark"));
+}
+
+if (localStorage.getItem("dark") === "true") {
+  document.body.classList.add("dark");
+}
+
+function buscarProduto() {
+  const q = document.getElementById("query").value;
+  const market = document.getElementById("market").value;
+  let url = "";
+
+  if (market === "amazon")
+    url = `https://www.amazon.com.br/s?k=${q}&tag=SEU_ID_AFILIADO`;
+  if (market === "shopee")
+    url = `https://shopee.com.br/search?keyword=${q}&affiliate_id=SEU_ID`;
+  if (market === "mercadolivre")
+    url = `https://lista.mercadolivre.com.br/${q}?affiliate=SEU_ID`;
+  if (market === "netshoes")
+    url = `https://www.netshoes.com.br/busca?q=${q}&utm_source=SEU_ID`;
+
+  countClick();
+  window.open(url, "_blank");
+}
+
+function countClick() {
+  let clicks = localStorage.getItem("clicks") || 0;
+  clicks++;
+  localStorage.setItem("clicks", clicks);
+  document.getElementById("clicks").innerText = clicks;
+}
+
+document.getElementById("clicks").innerText = localStorage.getItem("clicks") || 0;
+
+function shareWhats() {
+  const text = "🔥 Achados de Ofertas — confira descontos incríveis!";
+  const url = window.location.href;
+  window.open(`https://wa.me/?text=${encodeURIComponent(text + " " + url)}`);
+}
+</script>
+
+</body>
+</html>
